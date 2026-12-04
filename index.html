@@ -254,8 +254,8 @@ h2::after{content:"";display:block;width:0;height:3px;background:linear-gradient
     <div class="btns"><a class="btn p" href="#projects">See my work</a></div>
   </div>
     <div class="mouse"></div>
-  <button id="pick" type="button">Change background photo</button>
-  <input id="file" type="file" accept="image/*" hidden>
+  
+  
 </header>
 
 <section id="about"><div class="wrap">
@@ -291,8 +291,8 @@ h2::after{content:"";display:block;width:0;height:3px;background:linear-gradient
 
 <section id="projects"><div class="wrap">
   <h2 class="rv">Projects</h2><p>Things I built and shipped.</p>
-  <article class="pc a1 rv"><div class="bgi"></div><div class="pt"><div class="sn">Project 01</div><h3>Citizen AI</h3><p>A matching and recommendation platform that connects people with 50+ government welfare schemes using REST APIs and eligibility logic.</p><div class="tg">Node.js · React · MongoDB · REST APIs</div><a href="https://github.com/kavyamoodi/citizenai" target="_blank" rel="noopener">View code →</a></div></article>
-  <article class="pc a2 rv"><div class="bgi"></div><div class="pt"><div class="sn">Project 02</div><h3>Nexus Ops</h3><p>Turns plain-English prompts into AWS provisioning workflows, cutting execution from 47 minutes to under 20 seconds.</p><div class="tg">Python · FastAPI · LLM APIs · Redis · WebSockets · AWS</div><a href="https://github.com/kavyamoodi/Nexus-Ops-AI" target="_blank" rel="noopener">View code →</a></div></article>
+  <article class="pc a2 rv"><div class="bgi"></div><div class="pt"><div class="sn">Project 01</div><h3>Nexus Ops</h3><p>Turns plain-English prompts into AWS provisioning workflows, cutting execution from 47 minutes to under 20 seconds.</p><div class="tg">Python · FastAPI · LLM APIs · Redis · WebSockets · AWS</div><a href="https://github.com/kavyamoodi/Nexus-Ops-AI" target="_blank" rel="noopener">View code →</a></div></article>
+  <article class="pc a1 rv"><div class="bgi"></div><div class="pt"><div class="sn">Project 02</div><h3>Citizen AI</h3><p>A matching and recommendation platform that connects people with 50+ government welfare schemes using REST APIs and eligibility logic.</p><div class="tg">Node.js · React · MongoDB · REST APIs</div><a href="https://github.com/kavyamoodi/citizenai" target="_blank" rel="noopener">View code →</a></div></article>
   <article class="pc a3 rv"><div class="bgi"></div><div class="pt"><div class="sn">Project 03</div><h3>SafeWalk</h3><p>1st Runner-Up at KATATHON 2025. A team-built pedestrian app that ranks routes by predictive safety using TomTom traffic, weather and incident data, with Gemini incident classification and SOS alerts.</p><div class="tg">React Native · Node.js · MongoDB · TomTom · Gemini · Twilio</div><a href="https://github.com/kavyamoodi/Katathon_Safewalk" target="_blank" rel="noopener">View code →</a></div><div class="laptop" role="img" aria-label="SafeWalk on a laptop"><div class="scr"><div class="ph"></div></div><div class="base"></div></div></article>
 </div></section>
 
@@ -409,11 +409,11 @@ h2::after{content:"";display:block;width:0;height:3px;background:linear-gradient
   addEventListener('pointermove',function(e){root.style.setProperty('--mx',e.clientX+'px');root.style.setProperty('--my',e.clientY+'px');
     root.style.setProperty('--px',(e.clientX/innerWidth-.5).toFixed(2));root.style.setProperty('--py',(e.clientY/innerHeight-.5).toFixed(2))});
   /* own photo or GIF */
-  var hero=document.getElementById('home'),file=document.getElementById('file');
+  var hero=document.getElementById('home');
   function setImg(u){hero.style.setProperty('--img','url("'+u+'")');hero.classList.add('has')}
   try{var s=localStorage.getItem('heroImg');if(s)setImg(s)}catch(e){}
-  document.getElementById('pick').onclick=function(){file.click()};
-  file.onchange=function(){var f=file.files[0];if(!f)return;var r=new FileReader();r.onload=function(){setImg(r.result);try{localStorage.setItem('heroImg',r.result)}catch(e){}};r.readAsDataURL(f)};
+  
+  
   /* reveal + counters */
   function count(e){var to=parseFloat(e.dataset.n),d=parseInt(e.dataset.d||0),sf=e.dataset.s||'',st=performance.now();
     (function f(n){var p=Math.min((n-st)/1400,1);e.textContent=(to*(1-Math.pow(1-p,3))).toFixed(d)+(p===1?sf:'');if(p<1)requestAnimationFrame(f)})(st)}
